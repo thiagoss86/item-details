@@ -1,0 +1,8 @@
+server:
+  port: 8080
+
+app:
+  storage:
+    products-json: "data/products.json"
+    sellers-csv: "data/sellers.csv"
+    categories-csv: "data/categories.csv"
