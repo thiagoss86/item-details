@@ -6,3 +6,12 @@ app:
     products-json: "data/products.json"
     sellers-csv: "data/sellers.csv"
     categories-csv: "data/categories.csv"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
