@@ -11,4 +11,4 @@ data:
       - job_name: 'item-details'
         metrics_path: '/actuator/prometheus'
         static_configs:
-          - targets: ['item-details-service:80']
+          - targets: ['app:8080']

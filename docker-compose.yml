@@ -1,0 +1,59 @@
+version: '3.9'
+
+services:
+
+  app:
+    image: reithiago/item-details:latest
+    container_name: item-details
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    volumes:
+      - ./k8s/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: jenkins
+    ports:
+      - "8081:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+
+  jmeter:
+    image: justb4/jmeter
+    container_name: jmeter
+    volumes:
+      - ./jmeter:/jmeter
+    command: >
+      -n
+      -t /jmeter/test-plan.jmx
+      -l /jmeter/results.jtl
+    depends_on:
+      - app
+
+volumes:
+  jenkins_home:
+  grafana_data:
